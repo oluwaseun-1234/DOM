@@ -1,0 +1,155 @@
+DOM manipulation is the use of JavaScript to change or control 
+elements on a webpage. It allows developers to change text, styles, 
+colors, and content, making websites interactive and responsive to user 
+actions.
+
+Example:
+<p id="demo">Hello</p>
+<script>
+document.getElementById("demo").innerHTML = "Welcome";
+</script>
+
+...............................................................................
+
+Practice Exercises (DOM Manipulation)
+1. Change Text
+Create a paragraph that says “Hello World”.
+Add a button that changes it to “DOM Practice”.
+
+2. Click Counter
+Create a number starting from 0.
+Each time a button is clicked, increase the number by 1.
+
+3. Background Color Changer
+Create 3 buttons: Red, Blue, Green.
+When clicked, each button changes the page background color.
+
+4. Hide Element
+Create a paragraph and a button.
+When the button is clicked, hide the paragraph.
+
+5. Show Element
+Add a second button that brings the hidden paragraph back.
+
+6. Input Display
+Create an input box and a button.
+When clicked, display what the user typed on the screen.
+
+7. Change Image
+Display an image.
+When a button is clicked, change the image to another one.
+
+8. Add New Text
+Create a button that adds a new paragraph every time it is clicked.
+
+............................................................................
+
+## Debugging Selector Issues (DOM)
+
+When JavaScript cannot find an element in the DOM, it is called a **selector issue**. 
+It usually returns `null` or gives an error.
+
+
+## 1. Problem: Element returns `null`
+
+```js id="a1b2c3"
+document.getElementById("title").innerHTML = "Hello";
+```
+
+### Why it happens:
+
+* Wrong ID name
+* Element does not exist in HTML
+* Script runs before HTML loads
+
+### Fix:
+
+Make sure the ID exists:
+
+```html id="h4k9d1"
+<p id="title"></p>
+```
+
+---
+
+## 2. Problem: Script runs too early
+
+### Wrong:
+
+```html id="p9x2l8"
+<script>
+document.getElementById("title").innerHTML = "Hello";
+</script>
+
+<p id="title"></p>
+```
+
+### Fix:
+
+Put script at the bottom:
+
+```html id="t7m3q5"
+<p id="title"></p>
+
+<script>
+document.getElementById("title").innerHTML = "Hello";
+</script>
+```
+
+---
+
+## 3. Problem: Wrong selector type
+
+### Wrong:
+
+```js id="q2w8e9"
+document.querySelector("box")
+```
+
+### Fix:
+
+```js id="r5t1y7"
+document.querySelector(".box") // class
+document.querySelector("#box") // id
+```
+
+---
+
+## 4. Problem: Typo in ID or Class
+
+```js id="u8i4o6"
+document.getElementById("titel")
+```
+
+### Fix:
+
+Check spelling carefully:
+
+```js id="l3k9j2"
+document.getElementById("title")
+```
+
+---
+
+## 5. Problem: Multiple elements but using wrong selector
+
+```js id="m7n2b5"
+document.getElementsByClassName("item")
+```
+
+This returns a list, not a single element.
+
+### Fix:
+
+```js id="c6v3x8"
+document.getElementsByClassName("item")[0]
+```
+
+or better:
+
+```js id="z9a1s4"
+document.querySelector(".item")
+```
+
+---
+

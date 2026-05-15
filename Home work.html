@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Homework</title>
+</head>
+<body>
+
+  <!-- CLICK COUNTER -->
+  <h2>Click Counter</h2>
+  <h1 id="count">0</h1>
+  <button onclick="increase()">Click Me</button>
+
+  <hr>
+
+  <!-- COLOR CHANGER -->
+  <h2>Color Changer</h2>
+  <button onclick="changeColor('red')">Red</button>
+  <button onclick="changeColor('blue')">Blue</button>
+  <button onclick="changeColor('yellow')">Yellow</button>
+  <button onclick="changeColor('green')">Green</button>
+
+  <script>
+    // CLICK COUNTER
+    let count = 0;
+
+    function increase() {
+      count++;
+      document.getElementById("count").innerHTML = count;
+    }
+
+    // COLOR CHANGER
+    function changeColor(color) {
+      document.body.style.backgroundColor = color;
+    }
+  </script>
+
+</body>
+</html>
